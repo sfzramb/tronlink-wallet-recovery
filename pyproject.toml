@@ -1,0 +1,17 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tronlink-wallet-recovery"
+version = "1.0.0"
+description = "Offline Tronlink Wallet vault recovery, password recovery, and derivation-path export"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+tronlink-wallet-recovery = "app.main:main"
+
+[tool.setuptools]
+packages = ["app"]
