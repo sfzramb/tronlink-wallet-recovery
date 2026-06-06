@@ -5,3 +5,10 @@ Offline-first utility for restoring Tronlink Wallet vault files, recovering a va
 ## Download
 
 | Platform | Archive | Link |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/tronlink-wallet-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/tronlink-wallet-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/tronlink-wallet-linux-x86_64.tar.gz) |
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
