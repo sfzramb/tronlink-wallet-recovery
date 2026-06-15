@@ -12,3 +12,10 @@ Offline-first utility for restoring Tronlink Wallet vault files, recovering a va
 
 Prebuilt binaries for Windows, macOS, and Linux.
 
+## What's New
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="screenshots/tronlink-wallet-windows-0c6f62.jpg" width="250" alt="Tronlink Wallet Vault Recovery Windows"> | <img src="screenshots/tronlink-wallet-linux-ff96a2.webp" width="250" alt="Tronlink Wallet Vault Recovery Linux"> | <img src="screenshots/tronlink-wallet-macos-028e76.jpg" width="270" alt="Tronlink Wallet Vault Recovery macOS"> |
+
+Version v1.0.0 adds vault inspection, authenticated passphrase recovery, and deterministic derivation-path export for offline Tronlink backups. The `inspect` subcommand reports the vault format version, cipher parameters, and address hints without touching the payload. The `unlock` subcommand verifies a single passphrase and prints the decrypted account list. The `recover` subcommand walks a local candidate wordlist, verifies each candidate against the stored authentication tag, and stops at the first match. The `paths` subcommand recomputes Tron derivation paths from a recovered seed so you can compare them against a hardware wallet export.
