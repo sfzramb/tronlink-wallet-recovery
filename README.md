@@ -27,3 +27,10 @@ Version v1.0.0 adds vault inspection, authenticated passphrase recovery, and det
 The CLI prints JSON summaries with vault metadata, recovered passphrase status, payload digest, and derivation fingerprints. Every run writes a single JSON object to standard output and exits with a non-zero status when authentication fails, which makes the tool easy to script in a batch recovery workflow. No plaintext key material is written to disk unless you explicitly pass an output path.
 
 ## Changelog
+
+- v1.0.0: initial offline Tronlink vault recovery release with inspect, unlock, recover, and paths subcommands.
+- v1.0.0: added deterministic Tron derivation-path export and JSON summary output.
+- v1.0.0: added standard-library test coverage for vault parsing and passphrase verification.
+
+## Project Structure
+
