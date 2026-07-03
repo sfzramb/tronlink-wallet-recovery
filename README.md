@@ -34,3 +34,10 @@ The CLI prints JSON summaries with vault metadata, recovered passphrase status, 
 
 ## Project Structure
 
+```text
+pyproject.toml
+app/__init__.py
+app/main.py
+app/recovery.py
+tests/__init__.py
+tests/test_recovery.py
