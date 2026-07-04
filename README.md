@@ -41,3 +41,10 @@ app/main.py
 app/recovery.py
 tests/__init__.py
 tests/test_recovery.py
+```
+
+Run the standard-library test suite with `python3 -m unittest discover -s tests -v`. Compile-check the package with `python3 -m compileall -q .`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
