@@ -14,3 +14,11 @@ import hmac
 import json
 from dataclasses import dataclass, asdict
 from pathlib import Path
+from typing import Iterable, Iterator
+
+VAULT_FORMAT = "tronlink-vault-v1"
+PBKDF2_ITERATIONS = 120_000
+DERIVATION_PATHS = (
+    "m/44'/195'/0'/0/0",
+    "m/44'/195'/0'/0/1",
+    "m/44'/195'/0'/0/2",
