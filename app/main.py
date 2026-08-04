@@ -6,3 +6,10 @@ import argparse
 import hashlib
 import json
 import sys
+from pathlib import Path
+
+from app.recovery import (
+    RecoveryError,
+    export_derivation_paths,
+    iter_candidates,
+    load_vault,
