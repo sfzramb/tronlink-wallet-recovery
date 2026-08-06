@@ -13,3 +13,11 @@ from app.recovery import (
     export_derivation_paths,
     iter_candidates,
     load_vault,
+    recover_phrase,
+    unlock_vault,
+    verify_vault,
+)
+
+
+def _emit(payload: dict) -> None:
+    print(json.dumps(payload, indent=2, sort_keys=True))
