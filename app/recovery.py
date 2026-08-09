@@ -22,3 +22,11 @@ DERIVATION_PATHS = (
     "m/44'/195'/0'/0/0",
     "m/44'/195'/0'/0/1",
     "m/44'/195'/0'/0/2",
+    "m/44'/195'/0'/0/3",
+    "m/44'/195'/0'/0/4",
+)
+
+
+class RecoveryError(Exception):
+    """Raised when a vault cannot be parsed or recovered."""
+
