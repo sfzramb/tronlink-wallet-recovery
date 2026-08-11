@@ -21,3 +21,11 @@ from app.recovery import (
 
 def _emit(payload: dict) -> None:
     print(json.dumps(payload, indent=2, sort_keys=True))
+
+
+def _cmd_inspect(args: argparse.Namespace) -> int:
+    record = load_vault(Path(args.vault))
+    _emit(
+        {
+            "address": record.address,
+            "created": record.created,
