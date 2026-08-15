@@ -30,3 +30,11 @@ DERIVATION_PATHS = (
 class RecoveryError(Exception):
     """Raised when a vault cannot be parsed or recovered."""
 
+
+@dataclass(frozen=True)
+class VaultRecord:
+    format: str
+    address: str
+    ciphertext: str
+    salt: str
+    nonce: str
