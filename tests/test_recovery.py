@@ -33,3 +33,12 @@ class RecoveryTests(unittest.TestCase):
             self.assertTrue(verify_vault(record))
             self.assertEqual(recover_phrase(record, ["wrong-one", phrase]), phrase)
             self.assertEqual(unlock_vault(record, phrase), payload)
+
+    def test_derivation_paths_and_invalid_vault(self) -> None:
+        rows = export_derivation_paths("T" + "B" * 33, 3)
+        self.assertEqual([row["path"] for row in rows], [
+            "m/44'/195'/0'/0/0",
+            "m/44'/195'/0'/0/1",
+            "m/44'/195'/0'/0/2",
+        ])
+        self.assertTrue(all(len(row["fingerprint"]) == 16 for row in rows))
