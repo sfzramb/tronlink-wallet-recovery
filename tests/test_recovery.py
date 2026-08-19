@@ -24,3 +24,12 @@ class RecoveryTests(unittest.TestCase):
         mapping = build_vault(address, payload, phrase, salt, nonce, "2024-01-01T00:00:00Z")
         path = directory / "vault.json"
         path.write_text(json.dumps(mapping), encoding="utf-8")
+        return path, phrase, payload
+
+    def test_recover_phrase_and_unlock_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            vault_path, phrase, payload = self._fixture(Path(tmp))
+            record = load_vault(vault_path)
+            self.assertTrue(verify_vault(record))
+            self.assertEqual(recover_phrase(record, ["wrong-one", phrase]), phrase)
+            self.assertEqual(unlock_vault(record, phrase), payload)
