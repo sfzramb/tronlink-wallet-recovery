@@ -29,3 +29,10 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
         {
             "address": record.address,
             "created": record.created,
+            "format": record.format,
+            "iterations": record.iterations,
+            "valid": verify_vault(record),
+        }
+    )
+    return 0
+
