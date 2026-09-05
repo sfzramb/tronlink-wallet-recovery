@@ -42,3 +42,12 @@ class RecoveryTests(unittest.TestCase):
             "m/44'/195'/0'/0/2",
         ])
         self.assertTrue(all(len(row["fingerprint"]) == 16 for row in rows))
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.json"
+            bad.write_text("{\"format\": \"unknown\"}", encoding="utf-8")
+            with self.assertRaises(RecoveryError):
+                load_vault(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
