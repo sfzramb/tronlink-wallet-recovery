@@ -38,3 +38,11 @@ class VaultRecord:
     ciphertext: str
     salt: str
     nonce: str
+    tag: str
+    iterations: int
+    created: str
+
+    @classmethod
+    def from_mapping(cls, data: dict) -> "VaultRecord":
+        required = (
+            "format",
