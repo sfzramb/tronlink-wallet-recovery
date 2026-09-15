@@ -36,3 +36,11 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     )
     return 0
 
+
+def _cmd_unlock(args: argparse.Namespace) -> int:
+    record = load_vault(Path(args.vault))
+    payload = unlock_vault(record, args.phrase)
+    _emit(
+        {
+            "address": record.address,
+            "payload_bytes": len(payload),
