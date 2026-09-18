@@ -46,3 +46,10 @@ class VaultRecord:
     def from_mapping(cls, data: dict) -> "VaultRecord":
         required = (
             "format",
+            "address",
+            "ciphertext",
+            "salt",
+            "nonce",
+            "tag",
+            "iterations",
+            "created",
