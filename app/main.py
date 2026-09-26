@@ -44,3 +44,11 @@ def _cmd_unlock(args: argparse.Namespace) -> int:
         {
             "address": record.address,
             "payload_bytes": len(payload),
+            "payload_sha256": hashlib.sha256(payload).hexdigest(),
+            "unlocked": True,
+        }
+    )
+    return 0
+
+
+def _cmd_recover(args: argparse.Namespace) -> int:
