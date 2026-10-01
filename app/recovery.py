@@ -53,3 +53,11 @@ class VaultRecord:
             "tag",
             "iterations",
             "created",
+        )
+        missing = [key for key in required if key not in data]
+        if missing:
+            raise RecoveryError("vault file is missing required fields: " + ", ".join(missing))
+        if data["format"] != VAULT_FORMAT:
+            raise RecoveryError("unsupported vault format")
+        try:
+            iterations = int(data["iterations"])
