@@ -61,3 +61,11 @@ class VaultRecord:
             raise RecoveryError("unsupported vault format")
         try:
             iterations = int(data["iterations"])
+        except (TypeError, ValueError) as exc:
+            raise RecoveryError("vault iteration count must be an integer") from exc
+        if iterations <= 0:
+            raise RecoveryError("vault iteration count must be positive")
+        return cls(
+            format=str(data["format"]),
+            address=str(data["address"]),
+            ciphertext=str(data["ciphertext"]),
