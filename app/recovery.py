@@ -69,3 +69,11 @@ class VaultRecord:
             format=str(data["format"]),
             address=str(data["address"]),
             ciphertext=str(data["ciphertext"]),
+            salt=str(data["salt"]),
+            nonce=str(data["nonce"]),
+            tag=str(data["tag"]),
+            iterations=iterations,
+            created=str(data["created"]),
+        )
+
+    def to_mapping(self) -> dict:
