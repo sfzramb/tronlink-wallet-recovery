@@ -52,3 +52,10 @@ def _cmd_unlock(args: argparse.Namespace) -> int:
 
 
 def _cmd_recover(args: argparse.Namespace) -> int:
+    record = load_vault(Path(args.vault))
+    candidates = iter_candidates(Path(args.candidates))
+    recovered = recover_phrase(record, candidates)
+    payload = unlock_vault(record, recovered)
+    _emit(
+        {
+            "address": record.address,
