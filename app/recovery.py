@@ -77,3 +77,11 @@ class VaultRecord:
         )
 
     def to_mapping(self) -> dict:
+        return asdict(self)
+
+
+def _decode(value: str, label: str) -> bytes:
+    try:
+        return base64.b64decode(value.encode("ascii"), validate=True)
+    except (ValueError, UnicodeError) as exc:
+        raise RecoveryError(f"invalid base64 field: {label}") from exc
