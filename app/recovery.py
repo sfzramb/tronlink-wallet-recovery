@@ -85,3 +85,11 @@ def _decode(value: str, label: str) -> bytes:
         return base64.b64decode(value.encode("ascii"), validate=True)
     except (ValueError, UnicodeError) as exc:
         raise RecoveryError(f"invalid base64 field: {label}") from exc
+
+
+def _derive_key(phrase: str, salt: bytes, iterations: int) -> bytes:
+    return hashlib.pbkdf2_hmac("sha256", phrase.encode("utf-8"), salt, iterations, dklen=32)
+
+
+def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
+    blocks = []
