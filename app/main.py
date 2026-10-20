@@ -59,3 +59,11 @@ def _cmd_recover(args: argparse.Namespace) -> int:
     _emit(
         {
             "address": record.address,
+            "phrase": recovered,
+            "payload_bytes": len(payload),
+            "recovered": True,
+        }
+    )
+    return 0
+
+
