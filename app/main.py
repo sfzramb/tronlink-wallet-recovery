@@ -67,3 +67,11 @@ def _cmd_recover(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_paths(args: argparse.Namespace) -> int:
+    rows = export_derivation_paths(args.address, args.count)
+    _emit({"address": args.address, "paths": rows})
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
