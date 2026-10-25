@@ -75,3 +75,10 @@ def _cmd_paths(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
+        prog="tronlink-wallet-recovery",
+        description="Offline Tronlink Wallet vault recovery and derivation-path export.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    inspect = sub.add_parser("inspect", help="inspect vault metadata")
+    inspect.add_argument("vault", help="path to the vault JSON file")
