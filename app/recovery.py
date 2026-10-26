@@ -93,3 +93,11 @@ def _derive_key(phrase: str, salt: bytes, iterations: int) -> bytes:
 
 def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
     blocks = []
+    counter = 0
+    while sum(len(block) for block in blocks) < length:
+        blocks.append(hmac.new(key, nonce + counter.to_bytes(4, "big"), hashlib.sha256).digest())
+        counter += 1
+    return b"".join(blocks)[:length]
+
+
+def _xor(data: bytes, stream: bytes) -> bytes:
