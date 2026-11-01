@@ -101,3 +101,11 @@ def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
 
 
 def _xor(data: bytes, stream: bytes) -> bytes:
+    return bytes(left ^ right for left, right in zip(data, stream))
+
+
+def load_vault(path: Path) -> VaultRecord:
+    """Load and validate a vault file from disk."""
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError as exc:
