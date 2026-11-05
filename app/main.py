@@ -82,3 +82,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     inspect = sub.add_parser("inspect", help="inspect vault metadata")
     inspect.add_argument("vault", help="path to the vault JSON file")
+    inspect.set_defaults(func=_cmd_inspect)
+
+    unlock = sub.add_parser("unlock", help="unlock a vault with a known phrase")
+    unlock.add_argument("vault", help="path to the vault JSON file")
+    unlock.add_argument("--phrase", required=True, help="vault recovery phrase")
+    unlock.set_defaults(func=_cmd_unlock)
+
+    recover = sub.add_parser("recover", help="recover a phrase from a candidate list")
