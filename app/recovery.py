@@ -109,3 +109,11 @@ def load_vault(path: Path) -> VaultRecord:
     try:
         raw = path.read_text(encoding="utf-8")
     except OSError as exc:
+        raise RecoveryError(f"unable to read vault file: {path}") from exc
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RecoveryError("vault file is not valid JSON") from exc
+    if not isinstance(payload, dict):
+        raise RecoveryError("vault file must contain a JSON object")
+    return VaultRecord.from_mapping(payload)
