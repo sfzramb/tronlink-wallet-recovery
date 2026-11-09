@@ -90,3 +90,11 @@ def build_parser() -> argparse.ArgumentParser:
     unlock.set_defaults(func=_cmd_unlock)
 
     recover = sub.add_parser("recover", help="recover a phrase from a candidate list")
+    recover.add_argument("vault", help="path to the vault JSON file")
+    recover.add_argument("--candidates", required=True, help="newline-delimited candidate file")
+    recover.set_defaults(func=_cmd_recover)
+
+    paths = sub.add_parser("paths", help="export Tron derivation paths")
+    paths.add_argument("address", help="Tron address beginning with T")
+    paths.add_argument("--count", type=int, default=5, help="number of paths to export")
+    paths.set_defaults(func=_cmd_paths)
