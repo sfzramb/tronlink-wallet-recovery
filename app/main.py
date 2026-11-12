@@ -98,3 +98,10 @@ def build_parser() -> argparse.ArgumentParser:
     paths.add_argument("address", help="Tron address beginning with T")
     paths.add_argument("--count", type=int, default=5, help="number of paths to export")
     paths.set_defaults(func=_cmd_paths)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
