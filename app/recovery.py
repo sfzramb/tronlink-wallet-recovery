@@ -117,3 +117,11 @@ def load_vault(path: Path) -> VaultRecord:
     if not isinstance(payload, dict):
         raise RecoveryError("vault file must contain a JSON object")
     return VaultRecord.from_mapping(payload)
+
+
+def verify_vault(record: VaultRecord) -> bool:
+    """Validate that every encoded vault field has a sane shape."""
+    if not record.address.startswith("T") or len(record.address) < 20:
+        return False
+    salt = _decode(record.salt, "salt")
+    nonce = _decode(record.nonce, "nonce")
