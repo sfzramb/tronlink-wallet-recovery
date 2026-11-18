@@ -125,3 +125,11 @@ def verify_vault(record: VaultRecord) -> bool:
         return False
     salt = _decode(record.salt, "salt")
     nonce = _decode(record.nonce, "nonce")
+    tag = _decode(record.tag, "tag")
+    ciphertext = _decode(record.ciphertext, "ciphertext")
+    return len(salt) >= 8 and len(nonce) >= 8 and len(tag) == 32 and len(ciphertext) > 0
+
+
+def unlock_vault(record: VaultRecord, phrase: str) -> bytes:
+    """Decrypt the vault payload and verify its authentication tag."""
+    salt = _decode(record.salt, "salt")
