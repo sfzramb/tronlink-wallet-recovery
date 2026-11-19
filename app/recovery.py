@@ -133,3 +133,11 @@ def verify_vault(record: VaultRecord) -> bool:
 def unlock_vault(record: VaultRecord, phrase: str) -> bytes:
     """Decrypt the vault payload and verify its authentication tag."""
     salt = _decode(record.salt, "salt")
+    nonce = _decode(record.nonce, "nonce")
+    tag = _decode(record.tag, "tag")
+    ciphertext = _decode(record.ciphertext, "ciphertext")
+    key = _derive_key(phrase, salt, record.iterations)
+    expected = hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()
+    if not hmac.compare_digest(expected, tag):
+        raise RecoveryError("vault authentication failed")
+    stream = _keystream(key, nonce, len(ciphertext))
