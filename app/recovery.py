@@ -141,3 +141,10 @@ def unlock_vault(record: VaultRecord, phrase: str) -> bytes:
     if not hmac.compare_digest(expected, tag):
         raise RecoveryError("vault authentication failed")
     stream = _keystream(key, nonce, len(ciphertext))
+    return _xor(ciphertext, stream)
+
+
+def recover_phrase(record: VaultRecord, candidates: Iterable[str]) -> str:
+    """Return the first candidate phrase that unlocks the vault."""
+    for candidate in candidates:
+        try:
