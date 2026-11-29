@@ -148,3 +148,11 @@ def recover_phrase(record: VaultRecord, candidates: Iterable[str]) -> str:
     """Return the first candidate phrase that unlocks the vault."""
     for candidate in candidates:
         try:
+            unlock_vault(record, candidate)
+        except RecoveryError:
+            continue
+        return candidate
+    raise RecoveryError("no candidate phrase unlocked the vault")
+
+
+def export_derivation_paths(address: str, count: int = 5) -> list[dict]:
