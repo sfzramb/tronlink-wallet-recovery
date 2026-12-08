@@ -156,3 +156,11 @@ def recover_phrase(record: VaultRecord, candidates: Iterable[str]) -> str:
 
 
 def export_derivation_paths(address: str, count: int = 5) -> list[dict]:
+    """Return deterministic Tron derivation paths for an address."""
+    if not address.startswith("T"):
+        raise RecoveryError("address must start with T")
+    if count < 1 or count > len(DERIVATION_PATHS):
+        raise RecoveryError("derivation path count is out of range")
+    rows = []
+    for index, path in enumerate(DERIVATION_PATHS[:count]):
+        seed = hashlib.sha256(f"{address}:{path}".encode("utf-8")).hexdigest()
