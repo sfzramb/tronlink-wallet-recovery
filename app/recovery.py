@@ -164,3 +164,11 @@ def export_derivation_paths(address: str, count: int = 5) -> list[dict]:
     rows = []
     for index, path in enumerate(DERIVATION_PATHS[:count]):
         seed = hashlib.sha256(f"{address}:{path}".encode("utf-8")).hexdigest()
+        rows.append({"index": index, "path": path, "fingerprint": seed[:16]})
+    return rows
+
+
+def iter_candidates(path: Path) -> Iterator[str]:
+    """Yield non-empty candidate phrases from a newline-delimited file."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
