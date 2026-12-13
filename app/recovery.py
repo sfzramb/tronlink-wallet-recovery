@@ -172,3 +172,11 @@ def iter_candidates(path: Path) -> Iterator[str]:
     """Yield non-empty candidate phrases from a newline-delimited file."""
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise RecoveryError(f"unable to read candidate file: {path}") from exc
+    for line in lines:
+        candidate = line.strip()
+        if candidate:
+            yield candidate
+
+
