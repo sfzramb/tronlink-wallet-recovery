@@ -180,3 +180,11 @@ def iter_candidates(path: Path) -> Iterator[str]:
             yield candidate
 
 
+def build_vault(address: str, payload: bytes, phrase: str, salt: bytes, nonce: bytes, created: str) -> dict:
+    """Create a vault mapping for deterministic offline fixtures and backups."""
+    key = _derive_key(phrase, salt, PBKDF2_ITERATIONS)
+    stream = _keystream(key, nonce, len(payload))
+    ciphertext = _xor(payload, stream)
+    tag = hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()
+    return {
+        "format": VAULT_FORMAT,
