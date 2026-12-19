@@ -188,3 +188,11 @@ def build_vault(address: str, payload: bytes, phrase: str, salt: bytes, nonce: b
     tag = hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()
     return {
         "format": VAULT_FORMAT,
+        "address": address,
+        "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
+        "salt": base64.b64encode(salt).decode("ascii"),
+        "nonce": base64.b64encode(nonce).decode("ascii"),
+        "tag": base64.b64encode(tag).decode("ascii"),
+        "iterations": PBKDF2_ITERATIONS,
+        "created": created,
+    }
